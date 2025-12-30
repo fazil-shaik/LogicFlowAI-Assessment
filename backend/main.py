@@ -17,6 +17,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+from backend.app.api import router as api_router
+
+app.include_router(api_router, prefix="/api")
+
 @app.get("/")
 def read_root():
     return {"message": "Welcome to the No-Code Workflow Builder API"}
