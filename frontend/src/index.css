@@ -51,7 +51,15 @@ body {
 }
 
 .react-flow__controls-button {
-  @apply !bg-transparent !border-b !border-border last:!border-b-0 hover:!bg-accent !fill-foreground;
+  @apply !bg-transparent !border-b !border-border !fill-foreground;
+}
+
+.react-flow__controls-button:hover {
+  @apply !bg-accent;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom-width: 0 !important;
 }
 
 .react-flow__minimap {

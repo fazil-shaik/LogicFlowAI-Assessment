@@ -1,8 +1,8 @@
 import React, { memo } from 'react';
-import { Handle, Position, NodeProps } from 'reactflow';
+import { Handle, Position, type NodeProps } from 'reactflow';
 import { MessageSquare, Database, Cpu, Send } from 'lucide-react';
 
-const NodeWrapper = ({ children, title, icon: Icon, color }: { children: React.ReactNode, title: string, icon: any, color: string }) => (
+const NodeWrapper = ({ children, title, icon: Icon, color }: { children: React.ReactNode, title: string, icon: React.ElementType, color: string }) => (
     <div className={`min-w-[200px] shadow-2xl rounded-xl border-2 border-border bg-card overflow-hidden`}>
         <div className={`p-2 flex items-center gap-2 border-b border-border bg-accent/50`}>
             <Icon size={16} className={color} />
@@ -14,7 +14,7 @@ const NodeWrapper = ({ children, title, icon: Icon, color }: { children: React.R
     </div>
 );
 
-export const UserQueryNode = memo(({ data }: NodeProps) => {
+export const UserQueryNode = memo(() => {
     return (
         <NodeWrapper title="User Query" icon={MessageSquare} color="text-blue-500">
             <div className="text-[10px] text-muted-foreground italic truncate">
@@ -49,7 +49,7 @@ export const LLMEngineNode = memo(({ data }: NodeProps) => {
     );
 });
 
-export const OutputNode = memo(({ data }: NodeProps) => {
+export const OutputNode = memo(() => {
     return (
         <NodeWrapper title="Output" icon={Send} color="text-orange-500">
             <div className="text-[10px] text-muted-foreground">

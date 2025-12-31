@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { workflowApi } from '../lib/api';
 import { Upload, CheckCircle2, Loader2, Settings } from 'lucide-react';
 
-export const ConfigPanel = ({ selectedNode, onUpdate }: { selectedNode: any, onUpdate: (data: any) => void }) => {
+export const ConfigPanel = ({ selectedNode, onUpdate }: { selectedNode: any, onUpdate: (data: Record<string, unknown>) => void }) => {
     const [uploading, setUploading] = useState(false);
 
     if (!selectedNode) {
@@ -78,12 +78,12 @@ export const ConfigPanel = ({ selectedNode, onUpdate }: { selectedNode: any, onU
                         <div>
                             <label className="text-xs font-medium text-muted-foreground uppercase block mb-2">Model Provider</label>
                             <select
-                                value={selectedNode.data.modelProvider || 'openai'}
+                                value={selectedNode.data.modelProvider || 'gemini'}
                                 onChange={(e) => onUpdate({ modelProvider: e.target.value })}
                                 className="w-full px-3 py-2 rounded-lg bg-accent/50 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
                             >
-                                <option value="openai">OpenAI GPT-3.5</option>
                                 <option value="gemini">Google Gemini Pro</option>
+                                <option value="openai">OpenAI GPT-3.5</option>
                             </select>
                         </div>
 

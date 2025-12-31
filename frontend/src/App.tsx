@@ -6,10 +6,10 @@ import ReactFlow, {
   MiniMap,
   useNodesState,
   useEdgesState,
-  Connection,
-  Edge,
+  type Connection,
+  type Edge,
   ReactFlowProvider,
-  ReactFlowInstance
+  type ReactFlowInstance
 } from 'reactflow';
 import { Sidebar } from './components/Sidebar';
 import { ConfigPanel } from './components/ConfigPanel';
@@ -166,8 +166,10 @@ const App = () => {
   );
 };
 
-export default () => (
+const AppWithProvider = () => (
   <ReactFlowProvider>
     <App />
   </ReactFlowProvider>
 );
+
+export default AppWithProvider;

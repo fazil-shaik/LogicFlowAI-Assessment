@@ -113,7 +113,8 @@ class WorkflowEngine:
     def _execute_llm(self, node: Node, state: Dict[str, Any], logs: List[str]):
         query = state.get("query")
         context = state.get("context", "")
-        model_provider = node.data.get("modelProvider", "openai") # openai or gemini
+        # Set gemini as default provider
+        model_provider = node.data.get("modelProvider", "gemini") 
         
         # Check for web search tool usage
         use_search = node.data.get("useWebSearch", False)

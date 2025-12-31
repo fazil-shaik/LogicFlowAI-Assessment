@@ -18,18 +18,16 @@ except:
     chroma_client = chromadb.PersistentClient(path="./chroma_db_local")
 
 # Define Embedding Function
-# Using default SentenceTransformer via chroma utils if no API key, or OpenAI if provided
-# For this demo, we'll try to use a free/local one or placeholder if keys missing.
-# Ideally, we get OPENAI_API_KEY from env.
+# Using Google Gemini Embeddings
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
-openai_api_key = os.getenv("OPENAI_API_KEY")
-if openai_api_key:
-    emb_fn = embedding_functions.OpenAIEmbeddingFunction(
-        api_key=openai_api_key,
-        model_name="text-embedding-ada-002"
+if GEMINI_API_KEY:
+    emb_fn = embedding_functions.GoogleGenerativeAiEmbeddingFunction(
+        api_key=GEMINI_API_KEY,
+        task_type="RETRIEVAL_DOCUMENT"
     )
 else:
-    # Fallback to default (Sentence Transformers)
+    # Fallback to local if no key provided
     emb_fn = embedding_functions.DefaultEmbeddingFunction()
 
 collection = chroma_client.get_or_create_collection(
