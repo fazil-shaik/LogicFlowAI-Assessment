@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import ReactMarkdown from 'react-markdown';
 import { workflowApi } from '../lib/api';
 import { X, Send, Bot, User, Loader2, ChevronRight, Terminal } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -87,7 +88,15 @@ export const ChatInterface = ({ isOpen, onClose, nodes, edges }: { isOpen: boole
                             </div>
                             <div className="space-y-2 max-w-[80%]">
                                 <div className={`p-4 rounded-2xl text-sm leading-relaxed ${msg.role === 'user' ? 'bg-blue-600 text-white rounded-tr-none' : 'bg-accent/50 border border-border rounded-tl-none'}`}>
-                                    {msg.content}
+                                    {msg.role === 'user' ? (
+                                        msg.content
+                                    ) : (
+                                        <div className="prose prose-invert prose-sm max-w-none [&>p]:mb-2 [&>p:last-child]:mb-0 [&>ul]:list-disc [&>ul]:pl-4 [&>ol]:list-decimal [&>ol]:pl-4">
+                                            <ReactMarkdown>
+                                                {msg.content}
+                                            </ReactMarkdown>
+                                        </div>
+                                    )}
                                 </div>
 
                                 {msg.logs && (

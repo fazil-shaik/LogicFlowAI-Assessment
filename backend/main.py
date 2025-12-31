@@ -6,6 +6,12 @@ import os
 # Load environment variables explicitly
 load_dotenv()
 
+from app.database import engine
+from app import models
+
+# Create Tables
+models.Base.metadata.create_all(bind=engine)
+
 app = FastAPI(title="No-Code Workflow Builder API")
 
 origins = [

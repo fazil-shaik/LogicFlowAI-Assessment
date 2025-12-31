@@ -43,5 +43,18 @@ class ChatMessage(BaseModel):
     content: str
     timestamp: datetime = datetime.now()
 
-# --- DB Models (SQLAlchemy) could go here if we need full ORM ---
-# For now, we'll stick to Pydantic for API contracts and assume light persistence.
+# --- DB Models (SQLAlchemy) ---
+from sqlalchemy import Column, Integer, String, DateTime
+from .database import Base
+
+class Document(Base):
+    __tablename__ = "documents"
+
+    id = Column(Integer, primary_key=True, index=True)
+    filename = Column(String, index=True)
+    content_type = Column(String)
+    size = Column(Integer)
+    upload_date = Column(DateTime, default=datetime.now)
+
+# Pydantic models remain below for API validation
+
