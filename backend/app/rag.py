@@ -7,31 +7,36 @@ from chromadb.utils import embedding_functions
 from fastapi import UploadFile, HTTPException
 
 # Initialize Chroma Client
-# In Docker, host might be 'chroma'
+# Initialize Chroma Client
+CHROMA_CLOUD_API_KEY = os.getenv("CHROMA_CLOUD_API_KEY")
+CHROMA_TENANT = os.getenv("CHROMA_TENANT", "532d3d37-423f-49d3-83f9-b8ec4ce352b4")
+CHROMA_DATABASE = os.getenv("CHROMA_DATABASE", "dev")
+
+# Local fallback settings
 CHROMA_HOST = os.getenv("CHROMA_HOST", "chroma")
 CHROMA_PORT = int(os.getenv("CHROMA_PORT", "8000"))
 
-# For local dev without docker running fully, we might fallback or handle gracefully
 try:
-    chroma_client = chromadb.HttpClient(host=CHROMA_HOST, port=CHROMA_PORT)
-except:
+    if CHROMA_CLOUD_API_KEY:
+        chroma_client = chromadb.CloudClient(
+            api_key=CHROMA_CLOUD_API_KEY,
+            tenant=CHROMA_TENANT,
+            database=CHROMA_DATABASE
+        )
+    else:
+        # Fallback to HTTP or Persistent
+        chroma_client = chromadb.HttpClient(host=CHROMA_HOST, port=CHROMA_PORT)
+except Exception as e:
+    print(f"Chroma connection failed: {e}. Falling back to local persistence.")
     chroma_client = chromadb.PersistentClient(path="./chroma_db_local")
 
 # Define Embedding Function
-# Using Google Gemini Embeddings
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-
-if GEMINI_API_KEY:
-    emb_fn = embedding_functions.GoogleGenerativeAiEmbeddingFunction(
-        api_key=GEMINI_API_KEY,
-        task_type="RETRIEVAL_DOCUMENT"
-    )
-else:
-    # Fallback to local if no key provided
-    emb_fn = embedding_functions.DefaultEmbeddingFunction()
+# Switched to Default (Local) Embeddings due to Gemini API Quota Exhaustion
+# This ensures the app remains functional without hitting 429 errors.
+emb_fn = embedding_functions.DefaultEmbeddingFunction()
 
 collection = chroma_client.get_or_create_collection(
-    name="documents",
+    name="documents_local",
     embedding_function=emb_fn
 )
 

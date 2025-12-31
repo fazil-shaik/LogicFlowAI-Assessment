@@ -153,7 +153,8 @@ class WorkflowEngine:
         
         if model_provider == "gemini" and GEMINI_API_KEY:
             try:
-                model = genai.GenerativeModel('gemini-pro')
+                # Switched to gemini-1.5-flash as gemini-pro (v1) is deprecated/unavailable
+                model = genai.GenerativeModel('gemini-2.5-flash')
                 response = model.generate_content(full_prompt)
                 response_text = response.text
             except Exception as e:

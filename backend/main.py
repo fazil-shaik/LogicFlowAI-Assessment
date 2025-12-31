@@ -1,5 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from dotenv import load_dotenv
+import os
+
+# Load environment variables explicitly
+load_dotenv()
 
 app = FastAPI(title="No-Code Workflow Builder API")
 
@@ -17,7 +22,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-from backend.app.api import router as api_router
+from app.api import router as api_router
 
 app.include_router(api_router, prefix="/api")
 
